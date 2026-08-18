@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing & Packages — DZ.Visuals</title>
+<meta name="description" content="Portrait, editorial, event, and real estate photography packages from DZ.Visuals, based in South Jersey and serving the Philadelphia area.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #ECE8E1;
+    --card: #FAF8F3;
+    --ink: #211F1B;
+    --muted: #6F675D;
+    --brass: #9C7A4A;
+    --brass-dark: #6B5433;
+    --line: #DAD3C6;
+    --max: 1100px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'EB Garamond', serif;
+    font-size: 18px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  a { color: inherit; }
+
+  /* Topbar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding: 32px 28px;
+    max-width: var(--max);
+    margin: 0 auto;
+  }
+  .wordmark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+  .topbar nav {
+    display: flex;
+    gap: 28px;
+    font-size: 15px;
+    letter-spacing: 0.03em;
+  }
+  .topbar nav a {
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: border-color .2s ease;
+  }
+  .topbar nav a:hover,
+  .topbar nav a:focus-visible {
+    border-color: var(--brass);
+  }
+
+  /* Hero */
+  .hero {
+    padding: 32px 28px 64px;
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: clamp(40px, 6vw, 60px);
+    font-style: italic;
+    font-weight: 500;
+  }
+  .hero p {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 19px;
+  }
+
+  /* Section divider */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+  .section-label::before,
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+  .section-label span {
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--brass-dark);
+    white-space: nowrap;
+  }
+
+  section.category {
+    padding: 56px 0 8px;
+  }
+
+  .grid {
+    max-width: var(--max);
+    margin: 40px auto 0;
+    padding: 0 28px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .grid.two { grid-template-columns: repeat(2, 1fr); }
+
+  .card {
+    background: var(--card);
+    border-top: 2px solid var(--brass);
+    padding: 40px 32px;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .card.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .card h3 {
+    font-size: 24px;
+    font-weight: 600;
+  }
+  .card p {
+    color: var(--muted);
+    font-size: 16.5px;
+    margin: 18px 0 0;
+    flex-grow: 1;
+  }
+
+  .price-block { margin-top: 28px; }
+  .price-label {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+    margin-top: 4px;
+    position: relative;
+    display: inline-block;
+  }
+  .price::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    height: 1px;
+    width: 100%;
+    background: var(--brass);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .8s ease .2s;
+  }
+  .card.in-view .price::after { transform: scaleX(1); }
+
+  /* Add-ons list card */
+  .addon-list {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0 0;
+    color: var(--muted);
+    font-size: 16.5px;
+  }
+  .addon-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .addon-list li:last-child { border-bottom: none; }
+  .addon-list .amt { color: var(--ink); white-space: nowrap; }
+
+  /* CTA footer */
+  .cta {
+    text-align: center;
+    padding: 90px 28px 40px;
+  }
+  .cta h2 {
+    font-size: clamp(28px, 4vw, 36px);
+    font-style: italic;
+    font-weight: 500;
+  }
+  .cta-button {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 16px 40px;
+    background: var(--ink);
+    color: var(--card);
+    text-decoration: none;
+    font-size: 15px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid var(--ink);
+    transition: background .25s ease, color .25s ease;
+  }
+  .cta-button:hover,
+  .cta-button:focus-visible {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  footer {
+    text-align: center;
+    padding: 40px 28px 60px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  footer a { text-decoration: none; border-bottom: 1px solid var(--line); }
+
+  @media (max-width: 900px) {
+    .grid, .grid.two { grid-template-columns: 1fr; }
+    .topbar { justify-content: center; text-align: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card, .price::after {
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="wordmark" href="https://dzvisuals.mypixieset.com/">DZ.Visuals</a>
+  <nav>
+    <a href="https://dzvisuals.mypixieset.com/">Portfolio</a>
+    <a href="https://dzvisuals.mypixieset.com/contact/">Contact</a>
+    <a href="https://dzvisuals.mypixieset.com/client-gallery/">Client Gallery</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Pricing &amp; Packages</h1>
+  <p>Session and event coverage designed to be clear, flexible, and tailored to your vision. Based in South Jersey, available throughout New Jersey and the Philadelphia area.</p>
+</section>
+
+<section class="category">
+  <div class="section-label"><span>Portraits and Editorial</span></div>
+  <div class="grid">
+    <div class="card">
+      <h3>Outdoor Session</h3>
+      <p>Up to 60 minutes at one outdoor location. Includes 1 outfit, 15 edited high-resolution images, an online gallery, and a personal print release.</p>
+      <div class="price-block">
+        <div class="price-label">Starting at</div>
+        <div class="price">$225</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Studio Session</h3>
+      <p>Up to 60 minutes in studio. Includes 1 outfit, 15 edited high-resolution images, an online gallery, a personal print release, and studio rental for the booked time.</p>
+      <div class="price-block">
+        <div class="price-label">Starting at</div>
+        <div class="price">$325</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Extended Editorial</h3>
+      <p>Up to 2 hours with up to 2 outfits, 25 edited high-resolution images, an online gallery, and more creative, styled direction. Ideal for branding, fashion-inspired, or concept-driven sessions.</p>
+      <div class="price-block">
+        <div class="price-label">Starting at</div>
+        <div class="price">$450</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="category">
+  <div class="section-label"><span>Events and Celebrations</span></div>
+  <div class="grid">
+    <div class="card">
+      <h3>Private Events</h3>
+      <p>Coverage for birthdays, family celebrations, baby showers, and special gatherings, with a mix of candid and lightly guided images throughout the event.</p>
+      <div class="price-block">
+        <div class="price-label">Starting at</div>
+        <div class="price">$400 for up to 3 hours</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Corporate Events</h3>
+      <p>Coverage for networking events, business functions, branded gatherings, and team celebrations. Final pricing depends on coverage length, location, and deliverables.</p>
+      <div class="price-block">
+        <div class="price-label">Starting at</div>
+        <div class="price">$400 for up to 3 hours</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Weddings and Larger Celebrations</h3>
+      <p>Wedding and larger event coverage is quoted based on timeline, location, guest count, and needs. Custom collections are available for couples and larger-scale celebrations.</p>
+      <div class="price-block">
+        <div class="price">Custom Pricing</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="category">
+  <div class="section-label"><span>Real Estate and Add-Ons</span></div>
+  <div class="grid two">
+    <div class="card">
+      <h3>Real Estate and Custom Projects</h3>
+      <p>Quotes are based on property size, location, and the number of final images needed. Ideal for small residential listings, small commercial spaces, and marketing-ready property images.</p>
+      <div class="price-block">
+        <div class="price">Custom Pricing</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Add-Ons</h3>
+      <ul class="addon-list">
+        <li><span>Additional edited images</span><span class="amt">$10 each</span></li>
+        <li><span>Additional 30 minutes</span><span class="amt">$50</span></li>
+        <li><span>Additional outfit</span><span class="amt">$30</span></li>
+        <li><span>Extra event coverage</span><span class="amt">$100/hour</span></li>
+        <li><span>Travel outside standard local service</span><span class="amt">Quoted separately</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Ready to book your session?</h2>
+  <a class="cta-button" href="https://dzvisuals.mypixieset.com/contact/">Contact Me</a>
+</section>
+
+<footer>
+  <a href="https://www.instagram.com/dz_visualss?igsh=MmlyenBmOXA0bWY1" target="_blank" rel="noopener">Instagram</a>
+  <div style="margin-top:10px;">© 2026 DZ.Visuals</div>
+</footer>
+
+<script>
+  const cards = document.querySelectorAll('.card');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) {
+    cards.forEach(c => c.classList.add('in-view'));
+  } else if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    cards.forEach(c => io.observe(c));
+  } else {
+    cards.forEach(c => c.classList.add('in-view'));
+  }
+</script>
+
+</body>
+</html>
